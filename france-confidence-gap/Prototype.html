@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="fr">
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Choix de batterie · Prototype indépendant</title><link rel="stylesheet" href="portfolio.css">
+<main class="compact">
+  <header><div class="eyebrow">Prototype indépendant · France</div><h1>Votre iPhone 13</h1><p>Bleu · 128 Go · État correct · SIM physique + eSIM</p><p>Exemple du 5 décembre 2026. Les montants et options sont illustratifs.</p></header>
+  <div class="grid">
+    <section class="card">
+      <fieldset><legend>Choisissez la batterie</legend>
+        <label class="choice"><input type="radio" name="battery" value="standard" checked> Batterie standard<br><small>Au moins 85 % de sa capacité d’origine à réception.</small></label>
+        <label class="choice"><input type="radio" name="battery" value="new"> Batterie neuve<br><small>100 % de sa capacité de charge à réception · +12,50 € sur le total estimé.</small></label>
+      </fieldset>
+      <p class="muted">L’autonomie dépend de votre utilisation.</p>
+      <p><a href="https://help.backmarket.com/fr-fr/articles/844950-quelle-est-la-duree-de-vie-de-ma-batterie">Comprendre la capacité de la batterie</a></p>
+    </section>
+    <section class="card accent">
+      <h2>Votre configuration</h2>
+      <div id="summary" aria-live="polite">
+        <div class="row"><span>Batterie sélectionnée</span><span id="name">Standard · ≥85 %</span></div>
+        <div class="row"><span>Prix du téléphone</span><span id="item">293,00 €</span></div>
+        <div class="row"><span>Frais de contrôle qualité</span><span id="fee">4,99 €</span></div>
+        <div class="row"><span>Livraison standard</span><span>Offerte</span></div>
+        <p style="margin:14px 0">Total estimé TTC <output class="big" id="total">297,99 €</output><span id="remaining">52,01 € sous votre budget de 350 €</span></p>
+      </div>
+      <button id="review" type="button">Vérifier le récapitulatif</button>
+      <p id="confirmed" role="status" style="margin:12px 0 0" hidden></p>
+    </section>
+  </div>
+  <section class="card"><h2>Protection et détails</h2><p>Garantie commerciale de 12 mois. Retours gratuits sous 30 jours en règle générale, avec prolongation saisonnière pour les commandes éligibles.</p><p><a href="https://help.backmarket.com/fr-fr/articles/845013-politique-de-retours-et-remboursements">Conditions de retour et de garantie</a> · <a href="https://help.backmarket.com/fr-fr/articles/844915">Détail des frais</a></p></section>
+</main>
+<script>
+const choices = {standard:{label:'Standard · ≥85 %',item:293,fee:4.99},new:{label:'Neuve · 100 %',item:305,fee:5.49}};
+const euro = new Intl.NumberFormat('fr-FR',{style:'currency',currency:'EUR'});
+const find = id => document.getElementById(id);
+function update() {
+  const selected = choices[document.querySelector('input[name=battery]:checked').value];
+  const total = selected.item + selected.fee;
+  find('name').textContent = selected.label;
+  find('item').textContent = euro.format(selected.item);
+  find('fee').textContent = euro.format(selected.fee);
+  find('total').textContent = euro.format(total);
+  find('remaining').textContent = euro.format(350 - total) + ' sous votre budget de 350 €';
+  find('confirmed').hidden = true;
+}
+document.querySelector('fieldset').addEventListener('change',update);
+find('review').addEventListener('click',() => {
+  find('confirmed').hidden = false;
+  find('confirmed').textContent = 'Récapitulatif de démonstration · ' + find('name').textContent + ' · ' + find('total').textContent;
+});
+</script>
+</html>

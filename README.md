@@ -32,6 +32,10 @@ SQL, Microsoft Excel, Power BI, PowerPoint, SWOT Analysis, PESTLE Analysis, Port
 - Competitive analysis
 - Executive strategy presentation
 
+## Completed Case Study
+
+[Closing the Confidence Gap](france-confidence-gap/README.md) examines a first-time refurbished smartphone purchase in France. It includes a dated €350 buying journey, competitor benchmarking, a French prototype, a test plan, and hypothetical contribution scenarios.
+
 ## Disclaimer
 
 This is an independent educational portfolio project and is not affiliated with Back Market. The analysis uses publicly available information and clearly identified assumptions or simulated datasets where necessary.

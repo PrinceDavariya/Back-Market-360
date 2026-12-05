@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Closing the Confidence Gap · Decision Dashboard</title><link rel="stylesheet" href="portfolio.css">
+<main>
+  <header><div class="eyebrow">Independent case · France · 5 December 2026</div><h1>Decision dashboard</h1><p>Two observed basket totals and an editable monthly model for a proposed product-page experiment.</p><a href="Report.md">Case report</a></header>
+  <h2>Observed basket totals</h2>
+  <div class="grid">
+    <section class="card"><strong>Standard battery</strong><span class="big">€297.99</span><p>€293 item + €4.99 fee. €52.01 below budget.</p><a href="2026-12-05-06-panier.jpg">E06 · basket screenshot</a></section>
+    <section class="card"><strong>New battery</strong><span class="big">€310.49</span><p>€305 item + €5.49 fee. €39.51 below budget.</p><a href="2026-12-05-09-panier-batterie-neuve.jpg">E09 · basket screenshot</a></section>
+    <section class="card accent"><strong>All-in upgrade</strong><span class="big">€12.50</span><p>Both baskets used free standard delivery and excluded optional services.</p><a href="https://help.backmarket.com/fr-fr/articles/844915">Published fee schedule</a></section>
+  </div>
+  <section class="card">
+    <h2>Hypothetical monthly inputs</h2>
+    <form id="model">
+    <div class="inputs">
+      <label>Eligible visitors<input id="visitors" type="number" min="1" step="1" value="100000" required></label>
+      <label>Baseline conversion (%)<input id="baseline" type="number" min="0" max="100" step="0.01" value="2.5" required></label>
+      <label>Average order value (€)<input id="aov" type="number" min="0" step="0.01" value="300" required></label>
+      <label>Retained order contribution (€)<input id="kept" type="number" min="0" step="0.01" value="18" required></label>
+      <label>Return rate (%)<input id="returns" type="number" min="0" max="100" step="0.1" value="10" required></label>
+      <label>Cost per returned order (€)<input id="returned" type="number" min="0" step="0.01" value="12" required></label>
+      <label>Monthly incremental cost (€)<input id="cost" type="number" min="0" step="0.01" value="2000" required></label>
+      <label>Downside lift (pp)<input id="downside" type="number" step="0.01" value="-0.10" required></label>
+      <label>Base lift (pp)<input id="base" type="number" step="0.01" value="0.20" required></label>
+      <label>Upside lift (pp)<input id="upside" type="number" step="0.01" value="0.50" required></label>
+    </div><p style="margin:16px 0 0"><button class="secondary" type="reset">Reset assumptions</button></p></form>
+    <p class="warning" id="error" role="status" hidden></p>
+  </section>
+  <section class="card" id="results" aria-label="Scenario results">
+    <div class="grid"><div><strong>Contribution per placed order</strong><output class="big" id="unit"></output></div><div><strong>Break-even conversion lift</strong><output class="big" id="breakeven"></output></div></div>
+    <h2>Monthly net contribution by case</h2><div id="plots" aria-hidden="true"></div>
+    <div class="table"><table><thead><tr><th>Case</th><th class="num">Conversion</th><th class="num">Incremental orders</th><th class="num">Placed GMV change</th><th class="num">Net contribution</th></tr></thead><tbody id="rows"></tbody></table></div>
+    <p class="muted" style="margin-top:14px">Net contribution equals incremental orders × expected contribution per placed order, less monthly incremental cost. Placed GMV uses pre-return order value. Each change is absolute percentage points. The same return rate and contribution apply to incremental orders in all cases.</p>
+  </section>
+</main>
+<script>
+const element = id => document.getElementById(id);
+const value = id => element(id).valueAsNumber;
+const euro = new Intl.NumberFormat('en-IE',{style:'currency',currency:'EUR',maximumFractionDigits:2});
+const number = new Intl.NumberFormat('en-IE',{maximumFractionDigits:1});
+const form = element('model');
+function render() {
+  const visitors = value('visitors'), baseline = value('baseline'), cost = value('cost'), returns = value('returns') / 100;
+  const unit = (1 - returns) * value('kept') - returns * value('returned');
+  const cases = ['Downside','Base','Upside'].map(label => {
+    const lift = value(label.toLowerCase());
+    const orders = visitors * lift / 100;
+    return {label, orders, conversion:baseline + lift, gmv:orders * value('aov'), net:orders * unit - cost};
+  });
+  const invalid = !form.checkValidity() || cases.some(row => row.conversion < 0 || row.conversion > 100);
+  element('results').hidden = invalid;
+  element('error').hidden = !invalid;
+  if (invalid) {
+    element('error').textContent = 'Enter valid numbers and keep every modeled conversion between 0% and 100%.';
+    return;
+  }
+  element('unit').textContent = euro.format(unit);
+  const lift = 100 * cost / (visitors * unit);
+  element('breakeven').textContent = unit <= 0 || baseline + lift > 100 ? 'No feasible positive lift' : lift.toFixed(4) + ' pp';
+  const scale = Math.max(1,...cases.map(row => Math.abs(row.net)));
+  element('rows').innerHTML = cases.map(row => '<tr><th scope="row">'+row.label+'</th><td class="num">'+row.conversion.toFixed(2)+'%</td><td class="num">'+number.format(row.orders)+'</td><td class="num">'+euro.format(row.gmv)+'</td><td class="num">'+euro.format(row.net)+'</td></tr>').join('');
+  element('plots').innerHTML = cases.map(row => {
+    const width = 50*Math.abs(row.net)/scale;
+    return '<div class="plot"><span>'+row.label+'</span><div class="track"><div class="bar '+(row.net<0?'negative':'')+'" style="width:'+width+'%;left:'+(row.net<0?50-width:50)+'%"></div></div><strong>'+euro.format(row.net)+'</strong></div>';
+  }).join('');
+}
+form.addEventListener('input',render);
+form.addEventListener('reset',() => setTimeout(render,0));
+render();
+</script>
+</html>

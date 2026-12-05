@@ -1,0 +1,10 @@
+id,date,market,stage,input_mode,battery,item_eur,fee_eur,shipping_eur,total_eur,artifact,observation
+E01,2026-12-05,FR,Search,,,,,,,2026-12-05-01-search.jpg,Price filter and iPhone 13 listings alongside accessories
+E02,2026-12-05,FR,Product,Default,Standard,293,,,,2026-12-05-02-produit.jpg,Blue 128 GB correct condition physical SIM plus eSIM phone only
+E03,2026-12-05,FR,Product,Keyboard,New,305,,,,2026-12-05-03-batterie.jpg,Space marked new battery selected while purchase summary remained 293
+E04,2026-12-05,FR,Trade-in,Pointer,,,,,,2026-12-05-04-reprise.jpg,Continue without trade-in shown
+E05,2026-12-05,FR,Accessories,Pointer,,,,,,2026-12-05-05-accessoires.jpg,Accessory screen followed trade-in skip and provided basket button
+E06,2026-12-05,FR,Basket,Keyboard selection then pointer add,Standard,293,4.99,0,297.99,2026-12-05-06-panier.jpg,Standard battery in basket after keyboard selection attempt
+E07,2026-12-05,FR,Basket fee,Pointer,Standard,,4.99,,,2026-12-05-07-frais.jpg,Expandable quality-control fee explanation and help link
+E08,2026-12-05,FR,Product,Pointer,New,305,,,,2026-12-05-08-batterie-clic.jpg,Settled purchase summary showed new battery at 305
+E09,2026-12-05,FR,Basket,Pointer,New,305,5.49,0,310.49,2026-12-05-09-panier-batterie-neuve.jpg,New battery configuration carried through

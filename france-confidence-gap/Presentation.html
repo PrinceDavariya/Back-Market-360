@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Back Market · Closing the Confidence Gap</title><link rel="stylesheet" href="portfolio.css">
+<style>
+main{max-width:1250px;padding-top:18px}.slide{position:relative;min-height:min(73vh,700px);padding:clamp(25px,5vw,76px);background:#fff;border-radius:18px;border:1px solid var(--line);display:flex;flex-direction:column;justify-content:center}.slide h1{max-width:19ch}.slide h2{font-size:clamp(1.55rem,3.5vw,3.2rem);letter-spacing:-.04em;line-height:1.08;max-width:25ch}.slide p,.slide li{max-width:74ch}.slide .grid{margin-top:14px}.slide.cover{background:var(--ink);color:white}.slide.cover p{color:#dce9df}.slide img{width:100%;height:auto;display:block;border:1px solid var(--line);border-radius:8px}.slide figure{margin:0}.slide figcaption{margin-top:8px;color:var(--muted);font-size:.84rem}.slide .source{margin-top:18px;margin-bottom:0}.navigation{display:flex;justify-content:space-between;align-items:center;padding:12px 0;gap:10px}.slide .card{margin:0}.slide .compact-table th,.slide .compact-table td{white-space:normal}.deck-balance{grid-template-columns:repeat(auto-fit,minmax(min(100%,350px),1fr))}
+@media print{@page{size:landscape;margin:10mm}.navigation{display:none}main{padding:0}.slide,.slide[hidden]{display:flex!important;break-after:page;min-height:170mm;padding:9mm;border:none;print-color-adjust:exact}.slide:last-of-type{break-after:auto}h1{font-size:52px!important}.slide h2{font-size:32px!important}.slide img{max-height:85mm;object-fit:contain}a{text-decoration:none}}
+</style>
+<main>
+  <nav class="navigation" aria-label="Slides"><button id="back">Previous</button><span id="position" aria-live="polite">1 / 7</span><button id="forward">Next</button></nav>
+  <section class="slide cover" tabindex="-1">
+    <div class="eyebrow">Independent portfolio case · France · December 2026</div><h1>Back Market<br>Closing the Confidence Gap</h1>
+    <p>How a first-time refurbished smartphone buyer can compare battery options and understand their full cost before adding to basket.</p>
+    <p>International Business Management · Public audit, prototype and commercial test plan</p>
+  </section>
+  <section class="slide" tabindex="-1">
+    <div class="eyebrow">01 · Journey audit</div><h2>Both offers fit €350 after the basket fee</h2>
+    <div class="grid deck-balance">
+      <div><p>One French desktop journey on 5 December 2026. iPhone 13, 128 GB, blue, État correct, free standard delivery.</p>
+        <div class="row"><span>Standard · €293 + €4.99</span><strong>€297.99</strong></div><div class="row"><span>New · €305 + €5.49</span><strong>€310.49</strong></div>
+        <p style="margin-top:12px">Trade-in and accessory screens preceded the basket. The fee already had an explainer there.</p>
+      </div>
+      <figure><img src="2026-12-05-09-panier-batterie-neuve.jpg" alt="Back Market basket for the new-battery phone"><figcaption>E09 · New-battery basket, dated screenshot</figcaption></figure>
+    </div>
+    <p class="source"><a href="Report.md">Full audit</a> · <a href="2026-12-05-06-panier.jpg">E06 standard basket</a> · <a href="https://help.backmarket.com/fr-fr/articles/844915">Fee policy</a></p>
+  </section>
+  <section class="slide" tabindex="-1">
+    <div class="eyebrow">02 · Priorities</div><h2>Verify the selected offer before testing copy</h2>
+    <div class="grid">
+      <article class="card low"><h3>P0 · Selection integrity</h3><p>One keyboard attempt marked New checked and added Standard. A pointer replay correctly carried New through. Recheck persistence and input timing.</p></article>
+      <article class="card accent"><h3>P1 · Cost and capacity</h3><p>Test an offer summary that pairs the battery threshold with a fee-inclusive estimated total.</p></article>
+      <article class="card"><h3>P2 · Route to basket</h3><p>Evaluate trade-in and accessory placement later. Measure the value of optional attachments.</p></article>
+    </div>
+    <p class="source"><a href="2026-12-05-03-batterie.jpg">E03 keyboard state</a> · <a href="2026-12-05-08-batterie-clic.jpg">E08 settled pointer state</a> · <a href="2026-12-05-05-accessoires.jpg">E05 accessory prompt</a></p>
+  </section>
+  <section class="slide" tabindex="-1">
+    <div class="eyebrow">03 · France benchmark</div><h2>Swappie puts the battery threshold beside the choice</h2>
+    <div class="table"><table class="compact-table"><thead><tr><th>Retailer</th><th>Non-premium standard battery</th><th>Ordinary returns</th><th>Commercial warranty</th></tr></thead><tbody>
+      <tr><th>Back Market</th><td>≥85% per French help</td><td>30 days</td><td>12 months</td></tr>
+      <tr><th>Swappie</th><td>≥86% on iPhone 13 product page</td><td>14 days</td><td>24 months</td></tr>
+      <tr><th>CertiDeal</th><td>≥80% in battery FAQ</td><td>30 days</td><td>30 months</td></tr>
+    </tbody></table></div>
+    <p style="margin-top:14px">Public terms differ by provider and grade. Holiday extensions apply to eligible orders at Back Market and Swappie.</p>
+    <p class="source"><a href="https://help.backmarket.com/fr-fr/articles/844950-quelle-est-la-duree-de-vie-de-ma-batterie">Back Market help</a> · <a href="https://swappie.com/fr/iphone/iphone-13/iphone-13-128gb-minuit-2/">Swappie product</a> · <a href="https://faq.certideal.com/fr/articles/2364354-questions-sur-la-batterie-de-mon-telephone">CertiDeal FAQ</a> · <a href="Report.md">All sources</a></p>
+  </section>
+  <section class="slide" tabindex="-1">
+    <div class="eyebrow">04 · Prototype</div><h2>Put the offer and its estimated total together</h2>
+    <div class="grid deck-balance"><div><p>Place the minimum charge capacity at delivery next to each choice. Show the selected battery and total before the shopper moves on.</p><p>Confirm the same offer and fee calculation across the product page and basket. Surface stock or price changes and let the shopper confirm again.</p><p><a href="Prototype.html">Open the French prototype</a></p></div>
+    <div class="card accent"><div class="eyebrow">Votre configuration</div><h3>Batterie neuve · 100 % à réception</h3><div class="row"><span>Frais de contrôle qualité</span><strong>5,49 €</strong></div><span class="big">310,49 €</span><p>Total estimé TTC · Livraison standard offerte</p></div></div>
+  </section>
+  <section class="slide" tabindex="-1">
+    <div class="eyebrow">05 · Validation</div><h2>Measure comprehension first, then conversion</h2>
+    <div class="grid">
+      <article class="card"><h3>Eight moderated sessions</h3><p>Ask first-time buyers to select a battery, explain its threshold and predict the total. Include keyboard-only use and balance prototype order.</p></article>
+      <article class="card"><h3>French 50/50 A/B test</h3><p>Measure eligible visitor-to-order conversion within seven days. An illustrative 2.5% baseline and 0.20 pp target imply about 100,000 visitors per arm.</p></article>
+      <article class="card"><h3>Safeguards</h3><p>Monitor mismatches, fee and battery contacts, latency, returns and optional attach contribution. Let the return window mature before the rollout decision.</p></article>
+    </div>
+    <p class="source"><a href="Report.md">Detailed protocol and assumptions</a></p>
+  </section>
+  <section class="slide" tabindex="-1">
+    <div class="eyebrow">06 · Hypothetical monthly contribution</div><h2>A +0.20 pp lift gives +€1,000 in the base case</h2>
+    <div class="grid"><article class="card low"><strong>−0.10 pp</strong><span class="big">−€3,500</span>Downside</article><article class="card accent"><strong>+0.20 pp</strong><span class="big">+€1,000</span>Base</article><article class="card"><strong>+0.50 pp</strong><span class="big">+€5,500</span>Upside</article></div>
+    <p style="margin-top:14px">Break-even is +0.1333 pp on 100,000 monthly visitors, €15 expected contribution per placed order and €2,000 monthly cost. Confirm selection integrity, validate comprehension and test in France before any rollout.</p>
+    <p class="source"><a href="Dashboard.html">Editable model</a> · <a href="analysis.sql">Reproducible SQL</a></p>
+  </section>
+</main>
+<script>
+const slides = Array.from(document.querySelectorAll('.slide'));
+const backward = document.getElementById('back');
+const forward = document.getElementById('forward');
+let index = 0;
+function show(target, focus = false) {
+  index = Math.max(0,Math.min(slides.length - 1,target));
+  slides.forEach((slide, position) => {slide.hidden = position !== index;});
+  document.getElementById('position').textContent = (index + 1) + ' / ' + slides.length;
+  backward.disabled = index === 0;
+  forward.disabled = index === slides.length - 1;
+  if (focus) slides[index].focus();
+}
+backward.addEventListener('click',() => show(index - 1,true));
+forward.addEventListener('click',() => show(index + 1,true));
+document.addEventListener('keydown',event => {
+  const shifts = {ArrowLeft:-1,ArrowRight:1,PageUp:-1,PageDown:1};
+  if (Object.hasOwn(shifts,event.key)) {event.preventDefault();show(index + shifts[event.key],true);}
+});
+show(0);
+</script>
+</html>
